@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cesium Earth Explorer</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <!-- The Cesium map container -->
+    <div id="cesiumContainer"></div>
+
+    <!-- UI Overlay Layer -->
+    <div id="ui-layer">
+      
+      <!-- Top Left: Search & Title -->
+      <div class="panel" id="header-panel">
+        <h1>Earth Explorer</h1>
+        <p class="subtitle">Powered by CesiumJS</p>
+        
+        <div class="search-box">
+          <input type="text" id="country-search" placeholder="Search for a country..." list="country-list" />
+          <datalist id="country-list"></datalist>
+          <button id="btn-search">Fly</button>
+        </div>
+        <div id="search-error" style="color: #ff5555; font-size: 0.85rem; display: none; margin-top: 5px;">Country not found.</div>
+      </div>
+
+      <!-- Bottom Left: Map Layers -->
+      <div class="panel" id="layers-panel">
+        <h3>Map Layers</h3>
+        <label class="layer-toggle">
+          <input type="checkbox" id="toggle-imagery" checked />
+          Bing Maps Aerial
+        </label>
+        <label class="layer-toggle">
+          <input type="checkbox" id="toggle-borders" checked />
+          Political Borders
+        </label>
+        <label class="layer-toggle">
+          <input type="checkbox" id="toggle-clouds" checked />
+          Cloud Layer
+        </label>
+      </div>
+
+      <!-- Floating Tooltip for clicked locations -->
+      <div class="info-card" id="info-card" style="display: none;">
+        <button id="close-card" class="close-btn">&times;</button>
+        <div class="card-header">
+          <img id="card-flag" src="" alt="flag" style="display: none;" />
+          <h2 id="card-title">Location Name</h2>
+        </div>
+        <p id="card-coords" class="coords">Lat: 0.0, Lon: 0.0</p>
+        <div class="card-stats">
+          <div class="stat"><span class="label">Population:</span> <span id="card-pop">N/A</span></div>
+          <div class="stat"><span class="label">Area (km²):</span> <span id="card-area">N/A</span></div>
+        </div>
+        <p id="card-desc">Description will appear here.</p>
+        <button id="btn-zoom-card" class="action-btn">Inspect Closer</button>
+      </div>
+
+    </div>
+
+    <!-- Main Application Entry -->
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>
